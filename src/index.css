@@ -1,0 +1,58 @@
+/* Fonts: DM Sans (body), Digitalt (titles) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+/* Digitalt is not on Google Fonts – add the font file to public/fonts/ and it will be used */
+@font-face {
+  font-family: 'Digitalt';
+  src: url('/fonts/Digitalt.woff2') format('woff2'),
+       url('/fonts/Digitalt.woff') format('woff'),
+       url('/fonts/Digitalt.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base: DM Sans for body text */
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply antialiased text-gray-900 bg-white font-dm-sans;
+  }
+}
+
+/* Title font: Digitalt with Bebas Neue fallback (until you add Digitalt to public/fonts/) */
+.font-title {
+  font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
+}
+
+/* Outlined headings: smooth outside stroke (no ragged text-shadow ring) */
+.kg-outline-text {
+  font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
+  position: relative;
+  display: inline-block;
+  isolation: isolate; /* keep ::before behind text but still visible */
+  z-index: 0;
+  color: #fff;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+  --stroke-color: #000;
+  --stroke-width: 8px;
+  contain: paint; /* prevent stroke from bleeding into content below */
+}
+
+/* Stroke layer behind the text (stroke-only so it doesn't eat the fill) */
+.kg-outline-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+}

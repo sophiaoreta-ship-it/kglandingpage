@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>King's Gambit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Bebas+Neue&display=swap" rel="stylesheet" />
+    <!-- Tailwind via CDN so this file can work by itself -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @font-face {
+        font-family: 'Digitalt';
+        src: url('/fonts/Digitalt.woff2') format('woff2'),
+             url('/fonts/Digitalt.woff') format('woff'),
+             url('/fonts/Digitalt.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+      body {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        background: #fff;
+        color: #111;
+      }
+      .font-dm-sans { font-family: 'DM Sans', system-ui, sans-serif; }
+      .font-digitalt { font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif; }
+      .kg-outline-text {
+        font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
+        position: relative;
+        display: inline-block;
+        isolation: isolate;
+        z-index: 0;
+        color: #fff;
+        letter-spacing: 0.02em;
+        text-shadow: none;
+        --stroke-color: #000;
+        --stroke-width: 8px;
+      }
+      .kg-outline-text::before {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        color: transparent;
+        -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-white">
+
+    <!-- Top nav (Figma style) -->
+    <header class="bg-[#ffbb00]">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div
+          class="flex items-center justify-between py-4 font-digitalt text-[18px] sm:text-[24px] font-medium leading-6 text-[#392005]"
+        >
+          <nav class="flex items-center gap-6 sm:gap-8">
+            <a href="#about" class="transition-colors hover:text-black">ABOUT</a>
+            <a href="#community" class="transition-colors hover:text-black">COMMUNITY</a>
+            <a href="#download" class="transition-colors hover:text-black">DOWNLOAD</a>
+          </nav>
+          <a href="#play" class="transition-colors hover:text-black">PLAY NOW</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero: Figma 54-4420 (title, CTA, badges) + character + castle/hills background -->
+    <section
+      id="play"
+      class="relative overflow-hidden min-h-screen"
+      style="
+        background-image: linear-gradient(
+          178.741deg,
+          rgb(63, 217, 207) 3.4351%,
+          rgb(74, 228, 194) 38.681%,
+          rgb(218, 234, 128) 93.753%
+        );
+      "
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0"
+        style="background-image: url(public/assets/hero/hero-background.png); background-size: contain; background-position: bottom center; background-repeat: no-repeat;"
+      ></div>
+      <div class="relative z-10 mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-16">
+        <div class="mx-auto flex w-full max-w-[360px] flex-col items-center justify-center gap-6 lg:mx-0 lg:h-[390px]">
+          <img
+            src="public/assets/hero/logo.png"
+            alt="King's Gambit"
+            class="h-auto w-full max-w-[360px] object-contain"
+            style="max-height: 210px;"
+            draggable="false"
+          />
+          <div class="shrink-0">
+            <button
+              type="button"
+              aria-label="Play now"
+              class="h-[70px] w-[250px] bg-transparent p-0 transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-black/20"
+            >
+              <img
+                src="public/assets/hero/playnow2.svg"
+                alt=""
+                aria-hidden="true"
+                class="h-full w-full object-contain"
+                draggable="false"
+              />
+            </button>
+          </div>
+          <div class="flex w-full max-w-[360px] items-center justify-center gap-6">
+            <img src="public/assets/hero/google%20play.svg" alt="Get it on Google Play" class="h-[46px] w-auto object-contain" draggable="false" />
+            <a href="#" class="flex items-center" aria-label="Download on the App Store">
+              <img src="public/assets/hero/appstore.svg" alt="" class="h-[48px] w-auto object-contain" draggable="false" />
+            </a>
+          </div>
+        </div>
+        <div class="relative flex items-center justify-center">
+          <img
+            src="public/assets/hero/character.png"
+            alt="King's Gambit character"
+            class="h-auto w-full max-w-[min(95vw,1400px)] object-contain object-center"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section
+      id="about"
+      class="py-16"
+      style="background-image: linear-gradient(180deg, #c7ff7a 0%, #9dff6a 100%)"
+    >
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="kg-outline-text text-[40px] sm:text-[64px] leading-none text-white" data-text="ABOUT THE GAME">ABOUT THE GAME</h2>
+          <p class="mx-auto mt-4 max-w-[884px] font-dm-sans text-[18px] sm:text-[24px] leading-6 text-black">
+            Defend your King, chain powerful combos, and survive endless waves in this chess-inspired game.
+          </p>
+        </div>
+
+        <div class="mt-10">
+          <div class="mx-auto w-full max-w-[920px] overflow-hidden rounded-md border-[10px] border-[#152449] bg-[#262626]">
+            <video
+              id="aboutVideo"
+              class="aspect-video w-full"
+              src="public/assets/hero/KG%20v0.2.0.mp4"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+
+        <!-- Removed: Play Now button under About section -->
+      </div>
+    </section>
+
+    <!-- Power Ups -->
+    <section
+      class="relative overflow-hidden py-16"
+      style="
+        background-image: linear-gradient(
+          178.741deg,
+          rgb(63, 217, 207) 3.4351%,
+          rgb(74, 228, 194) 38.681%,
+          rgb(218, 234, 128) 93.753%
+        );
+      "
+    >
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div>
+          <h2 class="kg-outline-text text-[40px] sm:text-[64px] leading-none text-white" data-text="POWER UPS">POWER UPS</h2>
+          <p class="mt-4 max-w-[636px] font-dm-sans text-[18px] sm:text-[24px] leading-6 text-black">
+            Use power ups to escape danger, clear enemy waves, and turn losing moments into powerful comebacks
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="h-9 w-9 rounded-full border-2 border-black bg-white/40"></div>
+            <div class="h-9 w-9 rounded-full border-2 border-black bg-white/40"></div>
+          </div>
+          <div class="mt-6 flex gap-2">
+            <div class="h-[10px] w-[71px] rounded-full border-2 border-black bg-black"></div>
+            <div class="h-[10px] w-[71px] rounded-full border-2 border-black bg-white"></div>
+            <div class="h-[10px] w-[71px] rounded-full border-2 border-black bg-white"></div>
+            <div class="h-[10px] w-[71px] rounded-full border-2 border-black bg-white"></div>
+          </div>
+        </div>
+        <div class="mx-auto w-full max-w-[520px]">
+          <img
+            src="http://localhost:3845/assets/c1cd753cae0b806c67421f3e1e2b4983d5245740.png"
+            alt="Power ups gameplay"
+            class="h-auto w-full"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="bg-[#9dff6a] py-16">
+      <div class="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div class="mx-auto max-w-[471px]">
+          <img src="public/assets/community/character.png" alt="" class="h-auto w-full" loading="lazy" decoding="async" />
+        </div>
+        <div class="text-center lg:text-left">
+          <h2 class="kg-outline-text text-[40px] sm:text-[64px] leading-none text-white" data-text="JOIN THE COMMUNITY">JOIN THE COMMUNITY</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="download" class="bg-[#e3ffcd] py-16">
+      <div class="mx-auto flex max-w-[1120px] flex-col items-center justify-between gap-10 px-4 sm:px-6 lg:flex-row">
+        <div class="flex items-center gap-6">
+          <div class="h-[110px] w-[110px] overflow-hidden rounded-2xl bg-[#40dace] shadow">
+            <img src="public/assets/hero/appbutton.png" alt="" class="h-full w-full object-cover" />
+          </div>
+          <div>
+            <p class="font-dm-sans text-[18px] sm:text-[24px] text-black">Download the Game Now!</p>
+            <div class="mt-4 flex items-center gap-6">
+              <a href="#" aria-label="Get it on Google Play">
+                <img src="public/assets/hero/google%20play.svg" alt="Get it on Google Play" class="h-12 w-auto" loading="lazy" decoding="async" />
+              </a>
+              <a href="#" aria-label="Download on the App Store">
+                <img src="public/assets/hero/appstorebutton.svg" alt="Download on the App Store" class="h-12 w-auto" loading="lazy" decoding="async" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="w-full max-w-[399px] rounded-lg border-2 border-black bg-transparent p-4">
+          <p class="text-center font-dm-sans text-[18px] sm:text-[24px] text-black">Want to Share This Game?</p>
+          <div class="mt-6 flex items-center justify-center gap-6">
+            <div class="flex items-center gap-2">
+              <img src="http://localhost:3845/assets/9c9a75c2d9adce59964d93a0ca6b37eb97af9aaf.svg" alt="WhatsApp" class="h-12 w-12" />
+              <img src="http://localhost:3845/assets/8b1547f5f29ded04ef150148f0510da714c60d107.svg" alt="Telegram" class="h-12 w-12" />
+            </div>
+            <button type="button" class="flex items-center gap-2 rounded-lg border-2 border-[#333] bg-transparent px-4 py-3 font-dm-sans text-[18px] sm:text-[24px] text-black">
+              Copy Link
+              <img src="http://localhost:3845/assets/bd94d3bb6fab8e8414e120294b838c9264ac7c60.svg" alt="" class="h-6 w-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom bar -->
+    <div class="bg-[#e3ffcd] py-4">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <p class="text-center font-dm-sans text-[14px] sm:text-[16px] text-black">
+          | © <span id="year"></span> KingsGambit. Terms of Use and License Agreement
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear()
+    </script>
+
+    <script>
+      // Autoplay/pause video when it enters/leaves the viewport
+      const aboutVideo = document.getElementById('aboutVideo')
+      if (aboutVideo) {
+        aboutVideo.addEventListener('error', () => {
+          // Fallback: show a helpful message if local file isn't available
+          const wrap = aboutVideo.parentElement
+          if (!wrap) return
+          wrap.innerHTML =
+            '<div class="aspect-video w-full grid place-items-center bg-[#262626] text-white">' +
+            '<div class="text-center px-6">' +
+            '<p class="font-dm-sans">Video file not found.</p>' +
+            '<p class="mt-2 font-dm-sans text-sm text-white/80">' +
+            'Add <span class="font-mono">KG v0.2.0.mp4</span> to <span class="font-mono">public/assets/hero/</span>.' +
+            '</p></div></div>'
+        })
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0]
+            if (!entry) return
+            if (entry.isIntersecting) {
+              aboutVideo.play().catch(() => {})
+            } else {
+              aboutVideo.pause()
+            }
+          },
+          { threshold: 0.5 },
+        )
+        io.observe(aboutVideo)
+      }
+    </script>
+  </body>
+</html>
+
