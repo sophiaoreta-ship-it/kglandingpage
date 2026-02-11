@@ -17,26 +17,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Base: DM Sans for body text */
 @layer base {
   html {
     @apply scroll-smooth;
+    overflow-x: hidden;
+    width: 100%;
   }
   body {
     @apply antialiased text-gray-900 bg-white font-dm-sans;
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
   }
 }
 
 /* Title font: Digitalt with Bebas Neue fallback (until you add Digitalt to public/fonts/) */
 .font-title {
-  font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
+  font-family: 'Digitalt', 'DM Sans', system-ui, sans-serif;
 }
 
 /* Outlined headings: smooth outside stroke (no ragged text-shadow ring) */
 .kg-outline-text {
-  font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
-  position: relative;
+  font-family: 'Digitalt', 'dm sans', system-ui, sans-serif;
+  position: fit-content;
   display: inline-block;
+  width: fit-content;
   isolation: isolate; /* keep ::before behind text but still visible */
   z-index: 0;
   color: #fff;
@@ -45,6 +50,58 @@
   --stroke-color: #000;
   --stroke-width: 8px;
   contain: paint; /* prevent stroke from bleeding into content below */
+  /* Padding so the stroke isn’t clipped by contain: paint (stroke extends outside the text box) */
+  padding-left: var(--stroke-width);
+  padding-right: var(--stroke-width);
+}
+
+/* Description (Community section) - block above the paragraph */
+.kg-description {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 549px;
+  height: 70px;
+  font-family: 'Digitalt', 'Bebas Neue', system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 70px;
+  text-align: left;
+  color: #ffffff;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  isolation: isolate;
+  /* Padding so 8px stroke isn't clipped (stroke extends outside) */
+  padding: 8px;
+  box-sizing: content-box;
+}
+
+/* 8px stroke positioned outside (stroke layer behind the fill) */
+.kg-description::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: transparent;
+  -webkit-text-stroke: 8px #1c002e;
+  font: inherit;
+  padding: 8px;
+  box-sizing: content-box;
+}
+
+/* Community section: purple outline on heading (white fill, dark purple stroke) */
+#community .kg-outline-text {
+  --stroke-color: #1c002e;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: content-box;
+  width: fit-content;
 }
 
 /* Stroke layer behind the text (stroke-only so it doesn't eat the fill) */
@@ -55,4 +112,97 @@
   z-index: -1;
   color: transparent;
   -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+}
+
+/* Power Ups title: stroke on characters only, positioned outside (no box) */
+.kg-powerups-title {
+  --stroke-color: #1C002E;
+  color: #fff;
+  text-shadow:
+    3px 0 0 var(--stroke-color),
+    -3px 0 0 var(--stroke-color),
+    0 3px 0 var(--stroke-color),
+    0 -3px 0 var(--stroke-color),
+    3px 3px 0 var(--stroke-color),
+    -3px -3px 0 var(--stroke-color),
+    3px -3px 0 var(--stroke-color),
+    -3px 3px 0 var(--stroke-color);
+}
+
+/* Queen Time title: dark purple/magenta with white outline (Figma node 57-9064) */
+.kg-queen-title {
+  --stroke-color: #fff;
+  color: #6B2D5C;
+  text-shadow:
+    3px 0 0 var(--stroke-color),
+    -3px 0 0 var(--stroke-color),
+    0 3px 0 var(--stroke-color),
+    0 -3px 0 var(--stroke-color),
+    3px 3px 0 var(--stroke-color),
+    -3px -3px 0 var(--stroke-color),
+    3px -3px 0 var(--stroke-color),
+    -3px 3px 0 var(--stroke-color);
+}
+
+/* Royal Frenzy title: white with purple outline (Figma node 57-9463) */
+.kg-royal-title {
+  --stroke-color: #6B2D5C;
+  color: #fff;
+  text-shadow:
+    3px 0 0 var(--stroke-color),
+    -3px 0 0 var(--stroke-color),
+    0 3px 0 var(--stroke-color),
+    0 -3px 0 var(--stroke-color),
+    3px 3px 0 var(--stroke-color),
+    -3px -3px 0 var(--stroke-color),
+    3px -3px 0 var(--stroke-color),
+    -3px 3px 0 var(--stroke-color);
+}
+
+/* Hero cloud animation: looping drift left to right (off-screen to off-screen) */
+@-webkit-keyframes cloud-drift {
+  from { -webkit-transform: translateX(-100%) translateY(0); transform: translateX(-100%) translateY(0); }
+  to { -webkit-transform: translateX(100vw) translateY(0); transform: translateX(100vw) translateY(0); }
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-100%) translateY(0); }
+  to { transform: translateX(100vw) translateY(0); }
+}
+.hero-cloud {
+  -webkit-animation: cloud-drift 45s linear infinite;
+  animation: cloud-drift 45s linear infinite;
+  will-change: transform;
+}
+
+/* Hero character: looping glow behind */
+.hero-character-glow {
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(163, 255, 235, 0.35) 40%,
+    rgba(63, 217, 207, 0.15) 70%,
+    transparent 100%
+  );
+  -webkit-animation: hero-glow-pulse 3s ease-in-out infinite;
+  animation: hero-glow-pulse 3s ease-in-out infinite;
+}
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Custom cursor: hand graphic (cursor.svg) */
+/* Hotspot 12 10 places click point at finger tip; browsers may scale SVG to cursor size limit */
+html,
+body {
+  cursor: url('/assets/hero/cursor.svg') 12 10, auto !important;
+}
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+label[for] {
+  cursor: url('/assets/hero/cursor.svg') 12 10, pointer !important;
 }
